@@ -1,0 +1,8 @@
+{
+  "type": "goety:cursed_infuser_recipes",
+  "ingredient": {
+    "item": "goety:pedestal"
+  },
+  "result": "untileternity2:infusion_pedestal",
+  "cookingTime": 100
+}

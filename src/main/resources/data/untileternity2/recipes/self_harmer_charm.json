@@ -1,0 +1,10 @@
+{
+  "type": "untileternity2:infusion",
+  "center": { "item": "untileternity2:life_cast_plate" },
+  "ingredients": [
+    { "item": "untileternity2:cruelty_cast_plate" },
+    { "item": "minecraft:iron_sword" },
+    { "item": "legendary_monsters:crystal_of_sandstorm" }
+  ],
+  "result": { "item": "untileternity2:self_harmer_charm", "count": 1 }
+}

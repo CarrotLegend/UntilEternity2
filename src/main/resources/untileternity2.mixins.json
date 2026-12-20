@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "com.untileternity2.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "untileternity2.refmap.json",
+  "mixins": [
+    "CuriosAttributeMixin",
+    "CuriosEntityManagerMixin",
+    "CuriosSlotManagerAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "untileternity2:shaping",
+  "ingredients": [
+    {
+      "item": "minecraft:deepslate"
+    },
+    {
+      "item": "minecraft:spider_eye"
+    },
+    {
+      "item": "minecraft:rotten_flesh"
+    }
+  ],
+  "result": {
+    "item": "untileternity2:cruelty_cast_plate",
+    "count": 4
+  }
+}

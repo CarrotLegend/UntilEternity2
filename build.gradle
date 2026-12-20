@@ -1,0 +1,79 @@
+buildscript {
+    repositories {
+        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+    }
+    dependencies {
+        classpath 'org.spongepowered:mixingradle:0.7.38'
+    }
+}
+
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+}
+
+apply plugin: 'org.spongepowered.mixin'
+
+group = mod_group
+version = mod_version
+base { archivesName = mod_id }
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: minecraft_version
+    runs {
+        configureEach {
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', layout.buildDirectory.file('createSrgToMcp/output.srg').get().asFile.absolutePath
+        }
+        client {
+            workingDirectory project.file('run')
+            mods { untileternity2 { source sourceSets.main } }
+        }
+        server {
+            workingDirectory project.file('run-server')
+            args '--nogui'
+            mods { untileternity2 { source sourceSets.main } }
+        }
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+    maven {
+        url = 'https://www.cursemaven.com'
+        content { includeGroup 'curse.maven' }
+    }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    implementation fg.deobf("curse.maven:curios-309927:${curios_file}")
+    implementation fg.deobf("curse.maven:lendercataclysm-551586:${cataclysm_file}")
+    runtimeOnly fg.deobf("curse.maven:lionfish-api-1001614:${lionfish_file}")
+    runtimeOnly fg.deobf("curse.maven:goety-586095:${goety_file}")
+    runtimeOnly fg.deobf("curse.maven:legendary-monsters-944035:${legendary_monsters_file}")
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+}
+
+mixin {
+    add sourceSets.main, 'untileternity2.charms.refmap.json'
+    config 'untileternity2.charms.mixins.json'
+}
+
+tasks.named('processResources', ProcessResources) {
+    def dependencyVersions = [goety_version: goety_version,
+                              legendary_monsters_mod_version: legendary_monsters_mod_version]
+    inputs.properties dependencyVersions
+    filesMatching('META-INF/mods.toml') { expand dependencyVersions }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('jar', Jar).configure {
+    manifest.attributes('MixinConfigs': 'untileternity2.charms.mixins.json')
+    finalizedBy 'reobfJar'
+}

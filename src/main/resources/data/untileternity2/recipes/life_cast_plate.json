@@ -1,0 +1,15 @@
+{
+  "type": "untileternity2:shaping",
+  "ingredients": [
+    {
+      "item": "minecraft:deepslate"
+    },
+    {
+      "item": "minecraft:golden_apple"
+    }
+  ],
+  "result": {
+    "item": "untileternity2:life_cast_plate",
+    "count": 4
+  }
+}

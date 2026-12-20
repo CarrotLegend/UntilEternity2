@@ -1,0 +1,13 @@
+{
+  "block.untileternity2.shaping_altar": "塑业祭坛",
+  "recipe.untileternity2.shaping": "塑业",
+  "block.untileternity2.infusion_pedestal": "注灵基座",
+  "recipe.untileternity2.infusion": "注灵",
+  "block.untileternity2.infusion_altar": "注灵祭坛",
+  "item.untileternity2.life_cast_plate": "生命铸板",
+  "item.untileternity2.cruelty_cast_plate": "残忍铸板",
+  "item.untileternity2.self_harmer_charm": "自伤者护符",
+  "item.untileternity2.self_harmer_charm.tooltip": "生命值不会超过50%，但是伤害提高25%。",
+  "item.untileternity2.self_destroyer_charm": "自我毁灭者护符",
+  "item.untileternity2.self_destroyer_charm.tooltip": "生命值不会超过1，伤害提升50%，造成伤害的50%会转化为临时生命值（最多2000点）。"
+}

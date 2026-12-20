@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "com.untileternity2.mixin.charm",
+  "plugin": "com.untileternity2.compat.apothic.CharmMixinPlugin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "untileternity2.charms.refmap.json",
+  "mixins": [
+    "AbsorptionEffectMixin",
+    "ApothicOverhealMixin",
+    "LivingEntityCharmMixin",
+    "PlayerCharmMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

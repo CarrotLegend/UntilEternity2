@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DSD",
+    "DDD"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:deepslate"
+    },
+    "S": {
+      "item": "goety:shade_stone"
+    }
+  },
+  "result": {
+    "item": "untileternity2:shaping_altar",
+    "count": 1
+  }
+}
