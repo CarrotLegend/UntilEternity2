@@ -1,0 +1,12 @@
+{
+  "type": "untileternity2:infusion",
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "deeperdarker" }
+  ],
+  "center": { "item": "untileternity2:life_cast_plate" },
+  "ingredients": [
+    { "item": "deeperdarker:crystallized_amber" },
+    { "item": "minecraft:shield" }
+  ],
+  "result": { "item": "untileternity2:twilight_amber", "count": 1 }
+}

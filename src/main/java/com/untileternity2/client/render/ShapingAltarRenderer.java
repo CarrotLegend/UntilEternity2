@@ -6,7 +6,6 @@ import com.untileternity2.blockentity.ShapingAltarBlockEntity;
 import com.untileternity2.registry.ShapingRegistration;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.blockentity.BeaconRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.ItemRenderer;
@@ -20,7 +19,6 @@ import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = UntilEternity2.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class ShapingAltarRenderer implements BlockEntityRenderer<ShapingAltarBlockEntity> {
-    private static final float[] BEAM_COLOR = {0.69F, 0.90F, 1.0F};
     private final ItemRenderer itemRenderer;
 
     public ShapingAltarRenderer(BlockEntityRendererProvider.Context context) {
@@ -54,13 +52,6 @@ public class ShapingAltarRenderer implements BlockEntityRenderer<ShapingAltarBlo
         }
 
         float strength = AltarMotion.beamStrength(time, partialTick, altar.beamStartTick());
-        if (strength > 0.0F) {
-            pose.pushPose();
-            pose.translate(0.0, 13.0 / 16.0, 0.0);
-            pose.scale(1.0F, 1.65F * strength, 1.0F);
-            BeaconRenderer.renderBeaconBeam(pose, buffers, BeaconRenderer.BEAM_LOCATION, partialTick, 1.0F,
-                    time, 0, 1, BEAM_COLOR, 0.085F * strength, 0.16F * strength);
-            pose.popPose();
-        }
+        AltarBeam.render(pose, buffers, strength, 13.0F / 16.0F, 1.65F, 0.085F, 0xB0E6FF);
     }
 }

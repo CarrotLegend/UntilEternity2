@@ -6,7 +6,6 @@ import com.untileternity2.UntilEternity2;
 import com.untileternity2.blockentity.InfusionBlockEntity;
 import com.untileternity2.registry.InfusionRegistration;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.blockentity.BeaconRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.ItemRenderer;
@@ -21,7 +20,6 @@ import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = UntilEternity2.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class InfusionRenderer implements BlockEntityRenderer<InfusionBlockEntity> {
-    private static final float[] BEAM_COLOR = {0.16F, 1.0F, 0.96F};
     private final ItemRenderer itemRenderer;
 
     public InfusionRenderer(BlockEntityRendererProvider.Context context) {
@@ -54,13 +52,6 @@ public class InfusionRenderer implements BlockEntityRenderer<InfusionBlockEntity
         }
 
         float strength = InfusionMotion.beamStrength(time, partialTick, display.beamStart());
-        if (strength > 0.0F) {
-            pose.pushPose();
-            pose.translate(0.0, 1.0, 0.0);
-            pose.scale(1.0F, 2.25F * strength, 1.0F);
-            BeaconRenderer.renderBeaconBeam(pose, buffers, BeaconRenderer.BEAM_LOCATION, partialTick, 1.0F,
-                    time, 0, 1, BEAM_COLOR, 0.09F * strength, 0.18F * strength);
-            pose.popPose();
-        }
+        AltarBeam.render(pose, buffers, strength, 15.0F / 16.0F, 2.25F, 0.09F, 0x29FFF5);
     }
 }

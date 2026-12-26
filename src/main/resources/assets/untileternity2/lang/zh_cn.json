@@ -5,8 +5,6 @@
   "jei.untileternity2.shaping.inputs": "材料（顺序不限）",
   "jei.untileternity2.shaping.steps": "逐个放入材料。放齐后空手右键祭坛。",
   "jei.untileternity2.infusion.center": "祭坛主材",
-  "jei.untileternity2.infusion.pedestals": "所需基座：%s（方位不限）",
-  "jei.untileternity2.infusion.steps": "在祭坛周围 3×3×3 范围内，每个基座放一件辅料。最后将主材放入祭坛。",
   "jei.untileternity2.result": "产出",
   "block.untileternity2.shaping_altar": "塑业祭坛",
   "recipe.untileternity2.shaping": "塑业",
