@@ -1,4 +1,13 @@
 {
+  "attribute.name.untileternity2.all_damage": "All Damage",
+  "attribute.name.untileternity2.focus_damage": "Focus Damage",
+  "itemGroup.untileternity2.main": "UntilEternity2",
+  "jei.untileternity2.shaping.inputs": "Ingredients (any order)",
+  "jei.untileternity2.shaping.steps": "Add ingredients one at a time. Then right-click the altar with an empty hand.",
+  "jei.untileternity2.infusion.center": "Center ingredient",
+  "jei.untileternity2.infusion.pedestals": "Pedestals: %s (any order)",
+  "jei.untileternity2.infusion.steps": "Place one item per pedestal in the 3×3×3 area around the altar. Add the center ingredient last.",
+  "jei.untileternity2.result": "Result",
   "block.untileternity2.shaping_altar": "Shaping Altar",
   "recipe.untileternity2.shaping": "Shaping",
   "block.untileternity2.infusion_pedestal": "Infusion Pedestal",

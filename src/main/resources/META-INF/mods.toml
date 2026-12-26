@@ -16,6 +16,13 @@ ordering="NONE"
 side="BOTH"
 
 [[dependencies.untileternity2]]
+modId="jei"
+mandatory=false
+versionRange="[${jei_version},16)"
+ordering="AFTER"
+side="CLIENT"
+
+[[dependencies.untileternity2]]
 modId="minecraft"
 mandatory=true
 versionRange="[1.20.1,1.20.2)"

@@ -40,6 +40,10 @@ minecraft {
 
 repositories {
     mavenCentral()
+    maven {
+        url = 'https://maven.blamejared.com'
+        content { includeGroup 'mezz.jei' }
+    }
     maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
     maven {
         url = 'https://www.cursemaven.com'
@@ -47,23 +51,36 @@ repositories {
     }
 }
 
+jarJar.enable()
+
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    compileOnly fg.deobf("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}")
+    compileOnly fg.deobf("mezz.jei:jei-${minecraft_version}-forge-api:${jei_version}")
+    if (!providers.gradleProperty('withoutJei').isPresent()) {
+        runtimeOnly fg.deobf("mezz.jei:jei-${minecraft_version}-forge:${jei_version}")
+    }
     implementation fg.deobf("curse.maven:curios-309927:${curios_file}")
     implementation fg.deobf("curse.maven:lendercataclysm-551586:${cataclysm_file}")
     runtimeOnly fg.deobf("curse.maven:lionfish-api-1001614:${lionfish_file}")
-    runtimeOnly fg.deobf("curse.maven:goety-586095:${goety_file}")
+    implementation fg.deobf("curse.maven:goety-586095:${goety_file}")
     runtimeOnly fg.deobf("curse.maven:legendary-monsters-944035:${legendary_monsters_file}")
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:${mixinextras_version}"))
+    implementation(jarJar("io.github.llamalad7:mixinextras-forge:${mixinextras_version}")) {
+        jarJar.ranged(it, "[${mixinextras_version},)")
+    }
 }
 
 mixin {
     add sourceSets.main, 'untileternity2.charms.refmap.json'
     config 'untileternity2.charms.mixins.json'
+    config 'untileternity2.focus.mixins.json'
 }
 
 tasks.named('processResources', ProcessResources) {
     def dependencyVersions = [goety_version: goety_version,
+                              jei_version: jei_version,
                               legendary_monsters_mod_version: legendary_monsters_mod_version]
     inputs.properties dependencyVersions
     filesMatching('META-INF/mods.toml') { expand dependencyVersions }
@@ -73,7 +90,24 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
 
+def mixinConfigs = 'untileternity2.charms.mixins.json,untileternity2.focus.mixins.json'
+
 tasks.named('jar', Jar).configure {
-    manifest.attributes('MixinConfigs': 'untileternity2.charms.mixins.json')
+    archiveClassifier = 'slim'
+    manifest.attributes('MixinConfigs': mixinConfigs)
     finalizedBy 'reobfJar'
+}
+
+reobf {
+    jarJar {}
+}
+
+tasks.named('jarJar', Jar).configure {
+    archiveClassifier = ''
+    manifest.attributes('MixinConfigs': mixinConfigs)
+    finalizedBy 'reobfJarJar'
+}
+
+tasks.named('assemble').configure {
+    dependsOn tasks.named('jarJar')
 }

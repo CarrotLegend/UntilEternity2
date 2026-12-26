@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft:item/nether_brick"
+    "layer0": "untileternity2:item/cruelty_cast_plate"
   }
 }
